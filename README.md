@@ -9,9 +9,9 @@ original steering-column push buttons and commands the motor over CAN.
 The whole system runs from the car's 12 V supply. Torque is slightly better
 than the original, in a slightly smaller footprint.
 
-Sketch: `UIM8696CA_w_gearbox_5-gear-stops.ino`
-
-> Items marked **TBD** are details still to fill in.
+Sketch: [`UIM8696CA_w_gearbox_5-gear-stops/UIM8696CA_w_gearbox_5-gear-stops.ino`](UIM8696CA_w_gearbox_5-gear-stops/UIM8696CA_w_gearbox_5-gear-stops.ino).
+Open that `.ino` in the Arduino IDE. The IDE requires the sketch to sit in a
+folder of the same name.
 
 ---
 
