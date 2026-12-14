@@ -1,6 +1,4 @@
-# Digital Teletouch
-
-A digital replacement for the 1958 Edsel Teletouch push-button shifter.
+# 1958 Edsel Teletouch Shifter — Stepper Conversion
 
 Replacement for the original Teletouch shift motor: an analog servo with a
 metal PCB disc and copper fingers inside the worm gear that sensed gear
