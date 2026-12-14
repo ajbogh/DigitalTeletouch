@@ -35,6 +35,21 @@ folder of the same name.
 
 ---
 
+## Wiring diagram
+
+[![Wiring diagram](docs/wiring-diagram.svg)](docs/wiring-diagram.svg)
+
+The diagram shows every connection, terminal to terminal. Click it to open the
+full-size version. Each ⏚ lead runs to the 12 V ground bus bar.
+
+To change it, edit `docs/gen_wiring_diagram.py`, then regenerate the SVG:
+
+```
+python3 docs/gen_wiring_diagram.py docs/wiring-diagram.svg
+```
+
+---
+
 ## Power
 
 ```mermaid
