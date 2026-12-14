@@ -27,7 +27,7 @@ folder of the same name.
 | 6 | **8-channel optocoupler module, 12 V → 3 V** | Isolates the 12 V steering-column button signals from the Uno inputs |
 | 7 | **DC-DC converter, 12 V → 5 V, 2× USB outputs** | Powers the Uno over USB; second port spare |
 | 8 | **DC-DC boost converter, 12 V → 24 V** | Motor supply (the motor needs 24–48 VDC) |
-| 9 | **12 V ground bus bar** | Single common ground point for everything |
+| 9 | **Ground bus bar** (inside the controller case) | Common ground for the devices in the case; grounded to the car body near the fuse panel |
 | 10 | **Relay** (ignition-switched) | Switches system 12 V on with ACC or ON |
 | 11 | **Single-wire pressure sender** (brake-pressure type) | Transmission pressure for the P/R shift inhibitor |
 | 12 | Custom welded motor arm | Couples the gearbox output shaft to the original shift linkage |
@@ -40,7 +40,8 @@ folder of the same name.
 [![Wiring diagram](docs/wiring-diagram.svg)](docs/wiring-diagram.svg)
 
 The diagram shows every connection, terminal to terminal. Click it to open the
-full-size version. Each ⏚ lead runs to the 12 V ground bus bar.
+full-size version. ⏚ marks a ground; "GND bus" means the bus bar in the
+controller case. Other grounds are labelled with where they go.
 
 To change it, edit `docs/gen_wiring_diagram.py`, then regenerate the SVG:
 
@@ -66,8 +67,8 @@ flowchart LR
 ```
 
 1. **Relay coil:** fed from the same switched wire that powers the radio,
-   which is live with the key at ACC or ON. The other side of the coil goes to
-   the ground bus.
+   which is live with the key at ACC or ON. The other side of the coil is
+   grounded to the car body.
 2. **Relay contact:** switches battery +12 V to the **original 12 V circuit
    breaker**. Everything downstream of the breaker is "switched +12 V".
 3. **Switched +12 V** feeds:
@@ -75,10 +76,14 @@ flowchart LR
    - the **12 V → 5 V USB converter**, which powers the Uno through its USB
      port. The second USB port is free (for example, for a phone or the
      laptop's serial cable power).
-4. **Grounds:** every ground returns to the **ground bus bar**, and the bus
-   bar connects to chassis/battery negative. That includes the boost
-   converter, the USB converter, the motor, the Uno, the optocoupler, and the
-   relay coil.
+4. **Grounds:** every ground in the car ends up at the same place, so where a
+   device picks up ground doesn't matter. In practice:
+   - **Controller case:** the boost converter, USB converter, motor, Uno,
+     optocoupler input common and programming switches all go to the
+     **ground bus bar** inside the case. The bus bar is grounded to the car
+     body near the fuse panel.
+   - **Relay coil (86):** grounded to the car body.
+   - **Transmission (pressure sender):** grounded through the engine ground.
 
 ### Power-up behaviour
 
@@ -196,7 +201,7 @@ cable:
 | Motor connection | Goes to |
 |---|---|
 | +24 V power | Boost converter + |
-| Power negative | Common ground bus |
+| Power negative | Case ground bus bar |
 | CAN (green / white) | SPI-CAN adapter, via the Ethernet pair (above) |
 | Brake | **Not connected.** The worm gearbox holds position on its own, so the motor's brake isn't needed. |
 
@@ -217,12 +222,12 @@ carrying the final position, and the sketch uses it to confirm arrival.
 
 A single-wire pressure sender (brake-pressure type) is threaded into the
 **original transmission inhibitor-switch hole**. Its body grounds through the
-transmission case, so **the transmission/engine must be well grounded to the
-same ground bus as the Uno**.
+transmission case and the engine ground. That's the same ground the Uno
+uses, through the car body.
 
 ```
 Pressure sender terminal ──► Uno A0 (internal pull-up)
-Sender body ── trans case ── chassis ── ground bus ── Uno GND
+Sender body ── trans case ── engine ground
 ```
 
 | A0 reading | Meaning |

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1720 1330" width="1720" height="1330" font-family="Helvetica, Arial, sans-serif">
 <rect x="0" y="0" width="1720" height="1330" fill="#ffffff"/>
 <text x="40" y="34" font-size="20" text-anchor="start" font-weight="bold" fill="#111">Digital Teletouch — Wiring Diagram</text>
-<text x="40" y="52" font-size="12" text-anchor="start" font-weight="normal" fill="#555">1958 Edsel Teletouch shifter, stepper conversion. Every ⏚ lead runs to the 12 V ground bus bar.</text>
+<text x="40" y="52" font-size="12" text-anchor="start" font-weight="normal" fill="#555">⏚ = ground.  GND bus = bus bar in the controller case, grounded to the car body.</text>
 <rect x="40" y="70" width="180" height="95" rx="6" fill="#f7f7f7" stroke="#444" stroke-width="2"/>
 <text x="130.0" y="90" font-size="14" text-anchor="middle" font-weight="bold" fill="#111">BATTERY</text>
 <text x="130.0" y="107" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">12 V</text>
@@ -14,7 +14,7 @@
 <line x1="229" y1="159" x2="251" y2="159" stroke="#222222" stroke-width="2"/>
 <line x1="233" y1="163" x2="247" y2="163" stroke="#222222" stroke-width="2"/>
 <line x1="237" y1="167" x2="243" y2="167" stroke="#222222" stroke-width="2"/>
-<text x="255" y="172" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">GND bus</text>
+<text x="255" y="172" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">chassis</text>
 <rect x="40" y="190" width="180" height="75" rx="6" fill="#f7f7f7" stroke="#444" stroke-width="2"/>
 <text x="130.0" y="210" font-size="14" text-anchor="middle" font-weight="bold" fill="#111">RADIO FEED WIRE</text>
 <text x="130.0" y="227" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">switched: live in</text>
@@ -42,7 +42,7 @@
 <line x1="494" y1="254" x2="516" y2="254" stroke="#222222" stroke-width="2"/>
 <line x1="498" y1="258" x2="512" y2="258" stroke="#222222" stroke-width="2"/>
 <line x1="502" y1="262" x2="508" y2="262" stroke="#222222" stroke-width="2"/>
-<text x="520" y="264" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">GND bus</text>
+<text x="520" y="264" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">car body</text>
 <rect x="560" y="45" width="170" height="100" rx="6" fill="#f7f7f7" stroke="#444" stroke-width="2"/>
 <text x="645.0" y="65" font-size="14" text-anchor="middle" font-weight="bold" fill="#111">CIRCUIT BREAKER</text>
 <text x="645.0" y="82" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#555">original 12 V</text>
@@ -349,28 +349,25 @@
 <line x1="894" y1="1164" x2="916" y2="1164" stroke="#222222" stroke-width="2"/>
 <line x1="898" y1="1168" x2="912" y2="1168" stroke="#222222" stroke-width="2"/>
 <line x1="902" y1="1172" x2="908" y2="1172" stroke="#222222" stroke-width="2"/>
-<text x="920" y="1170" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">body → trans case → chassis</text>
-<text x="920" y="1184" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">→ GND bus (strap required)</text>
+<text x="920" y="1170" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">body → trans case</text>
+<text x="920" y="1184" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">→ engine ground</text>
 <rect x="40" y="1215" width="1000" height="34" rx="4" fill="#d9d9d9" stroke="#444" stroke-width="2"/>
-<text x="52" y="1237" font-size="13" text-anchor="start" font-weight="bold" fill="#111">12 V GROUND BUS BAR</text>
+<text x="52" y="1237" font-size="13" text-anchor="start" font-weight="bold" fill="#111">CASE GROUND BUS BAR</text>
 <circle cx="250" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="250" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Battery −</text>
+<text x="250" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">DC-DC IN −</text>
 <circle cx="338" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="338" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Relay 86</text>
+<text x="338" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Boost IN −</text>
 <circle cx="426" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="426" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">DC-DC IN −</text>
+<text x="426" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Motor GND</text>
 <circle cx="514" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="514" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Boost IN −</text>
+<text x="514" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Arduino GND</text>
 <circle cx="602" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="602" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Motor GND</text>
+<text x="602" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Opto IN −</text>
 <circle cx="690" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="690" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Arduino GND</text>
+<text x="690" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Prog. switches</text>
 <circle cx="778" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="778" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Opto IN −</text>
-<circle cx="866" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="866" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Prog. switches</text>
-<circle cx="954" cy="1232" r="5" fill="#888" stroke="#222"/>
-<text x="954" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">Trans case</text>
+<text x="778" y="1265" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#333">→ car body</text>
+<text x="778" y="1278" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#777" font-style="italic">(near fuse panel)</text>
 <rect x="1080" y="1020" width="620" height="250" rx="6" fill="#fff" stroke="#bbb"/>
 <text x="1094" y="1044" font-size="13" text-anchor="start" font-weight="bold" fill="#111">LEGEND</text>
 <polyline points="1094,1070 1134,1070" fill="none" stroke="#d62728" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -400,5 +397,5 @@
 <line x1="1403" y1="1234" x2="1425" y2="1234" stroke="#222222" stroke-width="2"/>
 <line x1="1407" y1="1238" x2="1421" y2="1238" stroke="#222222" stroke-width="2"/>
 <line x1="1411" y1="1242" x2="1417" y2="1242" stroke="#222222" stroke-width="2"/>
-<text x="1444" y="1238" font-size="11" text-anchor="start" font-weight="normal" fill="#111">lead to ground bus bar</text>
+<text x="1444" y="1238" font-size="11" text-anchor="start" font-weight="normal" fill="#111">ground (label says where)</text>
 </svg>

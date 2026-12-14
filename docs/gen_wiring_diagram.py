@@ -90,7 +90,7 @@ def wlabel(x, y, s, anchor="middle", fill="#333"):
 # ---------------------------------------------------------------- background
 out.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#ffffff"/>')
 text(40, 34, "Digital Teletouch — Wiring Diagram", 20, weight="bold")
-text(40, 52, "1958 Edsel Teletouch shifter, stepper conversion. Every ⏚ lead runs to the 12 V ground bus bar.",
+text(40, 52, "⏚ = ground.  GND bus = bus bar in the controller case, grounded to the car body.",
      12, fill="#555")
 
 # ---------------------------------------------------------------- power chain
@@ -100,7 +100,7 @@ pin(220, 105, "+12V", "right")
 pin(220, 145, "−", "right")
 wire([(220, 145), (240, 145)], C["gnd"])
 ground(240, 145, None)
-text(255, 172, "GND bus", 10.5, fill="#333")
+text(255, 172, "chassis", 10.5, fill="#333")
 
 # Radio feed
 box(40, 190, 180, 75, "RADIO FEED WIRE", ["switched: live in", "ACC and ON"])
@@ -119,7 +119,7 @@ wire([(220, 105), (300, 105)], C["p12"], 3.5)
 wlabel(260, 98, "+12V")
 wire([(220, 240), (300, 240)], C["p12"], 2)
 wire([(480, 240), (505, 240)], C["gnd"])
-ground(505, 240)
+ground(505, 240, "car body")
 
 # Circuit breaker
 box(560, 45, 170, 100, "CIRCUIT BREAKER", ["original 12 V"])
@@ -301,19 +301,23 @@ wire([(720, AY + AH), (720, QY)], C["logic"], 2.5)
 wlabel(728, 1065, "A0 (internal pull-up)", "start")
 wire([(QX + QW, 1150), (QX + QW + 25, 1150)], C["gnd"])
 ground(QX + QW + 25, 1150, None)
-text(QX + QW + 40, 1170, "body → trans case → chassis", 10.5, fill="#333")
-text(QX + QW + 40, 1184, "→ GND bus (strap required)", 10.5, fill="#333")
+text(QX + QW + 40, 1170, "body → trans case", 10.5, fill="#333")
+text(QX + QW + 40, 1184, "→ engine ground", 10.5, fill="#333")
 
 # ---------------------------------------------------------------- Ground bus bar
 GBX, GBY = 40, 1215
 out.append(f'<rect x="{GBX}" y="{GBY}" width="1000" height="34" rx="4" fill="#d9d9d9" stroke="#444" stroke-width="2"/>')
-text(GBX + 12, GBY + 22, "12 V GROUND BUS BAR", 13, weight="bold")
-leads = ["Battery −", "Relay 86", "DC-DC IN −", "Boost IN −", "Motor GND", "Arduino GND",
-         "Opto IN −", "Prog. switches", "Trans case"]
+text(GBX + 12, GBY + 22, "CASE GROUND BUS BAR", 13, weight="bold")
+leads = ["DC-DC IN −", "Boost IN −", "Motor GND", "Arduino GND",
+         "Opto IN −", "Prog. switches", "→ car body", ""]
 for i, name in enumerate(leads):
     x = GBX + 210 + i * 88
+    if not name:
+        continue
     out.append(f'<circle cx="{x}" cy="{GBY+17}" r="5" fill="#888" stroke="#222"/>')
     text(x, GBY + 50, name, 10.5, "middle", fill="#333")
+    if name == "→ car body":
+        text(x, GBY + 63, "(near fuse panel)", 10.5, "middle", fill="#777", italic=True)
 
 # ---------------------------------------------------------------- Legend
 LX, LY = 1080, 1020
@@ -342,7 +346,7 @@ for i, (color, w, dash, label) in enumerate(legend):
         wire([(x, y), (x + 40, y)], color, w, dash)
     text(x + 50, y + 4, label, 11)
 ground(LX + 334, LY + 50 + 5 * 32 - 10, None)
-text(LX + 364, LY + 50 + 5 * 32 + 8, "lead to ground bus bar", 11)
+text(LX + 364, LY + 50 + 5 * 32 + 8, "ground (label says where)", 11)
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
        f'font-family="Helvetica, Arial, sans-serif">\n' + "\n".join(out) + "\n</svg>\n")
