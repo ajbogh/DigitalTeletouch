@@ -290,6 +290,26 @@ UIM5756CAB motor ──► NMRV030 20:1 worm gearbox ──► custom welded arm
 
 ---
 
+## Build photos
+
+| | |
+|---|---|
+| [![Motor and worm gearboxes](docs/photos/2026-09-17_motor-and-worm-gearboxes.jpg)](docs/photos/2026-09-17_motor-and-worm-gearboxes.jpg)<br>**2026-09-17:** motor and NMRV030 worm gearbox options | [![Bench test wiring](docs/photos/2026-11-11_bench-test-wiring.jpg)](docs/photos/2026-11-11_bench-test-wiring.jpg)<br>**2026-11-11:** bench testing the controller and wiring |
+| [![Welded arm on gearbox](docs/photos/2026-11-29_welded-arm-on-gearbox-1.jpg)](docs/photos/2026-11-29_welded-arm-on-gearbox-1.jpg)<br>**2026-11-29:** custom welded arm on the gearbox output | [![Welded arm, side view](docs/photos/2026-11-29_welded-arm-on-gearbox-2.jpg)](docs/photos/2026-11-29_welded-arm-on-gearbox-2.jpg)<br>**2026-11-29:** welded arm, side view |
+| [![Motor, gearbox and arm assembly](docs/photos/2026-11-29_motor-gearbox-arm-assembly.jpg)](docs/photos/2026-11-29_motor-gearbox-arm-assembly.jpg)<br>**2026-11-29:** motor, gearbox and arm assembled | [![Controller case](docs/photos/2026-11-30_controller-case.jpg)](docs/photos/2026-11-30_controller-case.jpg)<br>**2026-11-30:** controller case: Uno + Screw Shield, converters, optocoupler, ground bus bar |
+| [![Linkage test fit](docs/photos/2026-12-02_linkage-test-fit.jpg)](docs/photos/2026-12-02_linkage-test-fit.jpg)<br>**2026-12-02:** test-fitting the original shift linkage | |
+
+Photos are resized to 2400 px. Location (GPS) and other camera metadata were
+removed.
+
+### Video
+
+[▶ **2026-12-08: shift linkage under the car**](docs/video/2026-12-08_shift-demo.mp4).
+An 18-second clip of the transmission shift linkage moving, driven by the new
+motor. It plays in the browser on GitHub.
+
+---
+
 ## Debugging
 
 - Connect a laptop to the Uno's USB port and open the serial monitor at
