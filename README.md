@@ -304,9 +304,12 @@ removed.
 
 ### Video
 
-[▶ **2026-12-08: shift linkage under the car**](docs/video/2026-12-08_shift-demo.mp4).
-An 18-second clip of the transmission shift linkage moving, driven by the new
-motor. It plays in the browser on GitHub.
+[![Shift linkage demo, click to play](docs/video/2026-12-08_shift-demo-poster.jpg)](https://cdn.jsdelivr.net/gh/ajbogh/DigitalTeletouch@829eb1b0260bfc6485abf46b9f614091c6782115/docs/video/2026-12-08_shift-demo.mp4)
+
+**2026-12-08: shift linkage under the car.** An 18-second clip of the
+transmission shift linkage moving, driven by the new motor. Click the image to
+play it in the browser
+([file in repo](docs/video/2026-12-08_shift-demo.mp4)).
 
 ---
 
