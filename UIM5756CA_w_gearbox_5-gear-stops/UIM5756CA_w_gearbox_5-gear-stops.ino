@@ -3,7 +3,7 @@
 #include <mcp_can.h>
 
 // ============================================================
-// UIM8696CA + 20:1 GEARBOX
+// UIM5756CA + 20:1 GEARBOX
 // 5-POSITION TRANSMISSION
 // ABSOLUTE POSITION RECOVERY
 // REAL-TIME GEAR SELECTION
@@ -1667,7 +1667,7 @@ void setup()
 
   Serial.println();
   Serial.println(F("================================"));
-  Serial.println(F("UIM8696CA GEAR CONTROLLER"));
+  Serial.println(F("UIM5756CA GEAR CONTROLLER"));
   Serial.println(F("REAL-TIME GEAR CONTROL"));
   Serial.println(F("================================"));
 
